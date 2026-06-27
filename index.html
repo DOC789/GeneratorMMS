@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3MPO - Web Generator Instan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2a4b;       
+            --secondary: #ffb703;     
+            --dark: #0f172a;          
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #ff2a4b 0%, #ff7a00 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--light); color: var(--dark); padding: 40px 20px; }
+        .wrapper { max-width: 600px; margin: 0 auto; background: var(--white); padding: 30px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 2px solid rgba(255,42,75,0.1); }
+        h1 { text-align: center; font-size: 1.8rem; margin-bottom: 10px; font-weight: 800; }
+        h1 span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p.subtitle { text-align: center; color: #64748b; font-size: 0.9rem; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 14px 20px; border-radius: 12px; border: 2px solid #e2e8f0; background: var(--light); font-size: 0.95rem; outline: none; }
+        .form-control:focus { border-color: var(--primary); background: var(--white); }
+        .btn-cetak { width: 100%; background: var(--gradient); color: var(--white); border: none; padding: 15px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 42, 75, 0.3); transition: 0.2s; }
+        .btn-cetak:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 42, 75, 0.5); }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <h1><span>3MPO Web Generator</span></h1>
+        <p class="subtitle">Isi data di bawah ini, klik tombol, dan dapatkan file website tokomu instan tanpa coding!</p>
+        
+        <form id="generatorForm">
+            <div class="form-group">
+                <label>Nama Website / Toko</label>
+                <input type="text" id="namaToko" class="form-control" placeholder="Contoh: TOKO KITA KITA" required>
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp (Gunakan Awalan 62)</label>
+                <input type="number" id="nomerWA" class="form-control" placeholder="Contoh: 6288993686867" required>
+            </div>
+            <div class="form-group">
+                <label>Deskripsi Singkat Toko</label>
+                <textarea id="deskripsiToko" rows="3" class="form-control" placeholder="Jelaskan produk apa saja yang Anda jual..." required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-cetak">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Cetak & Download Website
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('generatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Ambil data inputan dari user
+            const dataNama = document.getElementById('namaToko').value;
+            const dataWA = document.getElementById('nomerWA').value;
+            const dataDesc = document.getElementById('deskripsiToko').value;
+
+            // CETAKAN TEMPLATE WEBSITE MARKETPLACE YANG AKAN DI-DOWNLOAD CLIENT
+            const hasilTemplateHTML = `<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>\${dataNama} - Marketplace Produk & Layanan Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ff2a4b; --secondary: #ffb703; --dark: #0f172a; --light: #f8fafc; --white: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--light); color: var(--dark); padding-top: 70px; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        header { position: fixed; top: 0; width: 100%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 100; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { background: #ff9800; color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 800; }
+        .hero { padding: 80px 0; text-align: center; background: radial-gradient(circle at 50% 50%, rgba(255,183,3,0.1), transparent); }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: #64748b; max-width: 600px; margin: 0 auto 30px auto; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 50px; font-weight: 700; text-decoration: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), #ff7a00); color: #fff; }
+        .products { padding: 60px 0; background: #fff; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { background: var(--light); border-radius: 20px; padding: 25px; border: 1px solid rgba(0,0,0,0.05); }
+        .price { color: var(--primary); font-weight: 800; font-size: 1.2rem; margin-top: 15px; display: block; }
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 40px 0; text-align: center; margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">\${dataNama}</div>
+            <a href="https://wa.me/\${dataWA}" target="_blank" style="color: var(--primary); font-weight: 700; text-decoration: none;"><i class="fa-brands fa-whatsapp"></i> Chat Admin</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Selamat Datang di <br><span>\${dataNama}</span></h1>
+            <p>\${dataDesc}</p>
+            <a href="https://wa.me/\${dataWA}?text=Halo%20Admin%20\${dataNama}" target="_blank" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Hubungi via WhatsApp</a>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <h2>Katalog Produk Digital</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Premium Landing Page Template</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-top: 10px;">Template konversi tinggi, ringan, dan responsif.</p>
+                    <span class="price">Rp 149.000</span>
+                </div>
+                <div class="card">
+                    <h3>E-Book: Master Copywriting</h3>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-top: 10px;">Rahasia menyusun kalimat penawaran memikat pembeli.</p>
+                    <span class="price">Rp 99.000</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <strong>\${dataNama}</strong>. Powered by 3MPO System.</p>
+    </footer>
+</body>
+</html>`;
+
+            // PROSES PEMBUATAN FILE OTOMATIS (BLOB ENGINE)
+            const blob = new Blob([hasilTemplateHTML], { type: 'text/html' });
+            const fileUrl = URL.createObjectURL(blob);
+
+            // Trigger download otomatis ke device user
+            const downloadLink = document.createElement('a');
+            downloadLink.href = fileUrl;
+            downloadLink.download = 'index.html'; // Nama file hasil cetak saat didownload pembeli
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+
+            // Clean up memori browser
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(fileUrl);
+        });
+    </script>
+</body>
+</html>
